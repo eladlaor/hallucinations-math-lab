@@ -7,7 +7,7 @@ Sec. 4, "Binarization"), and fits the probe itself.
 Binarization follows the paper's best-split rule: γ* minimizes the total
 within-group squared error of SE, and a row is labeled high-SE (1) when
 SE > γ*. The search differs from the paper's code on purpose (deviation D11 in
-knowledge/plans/SEP_CLASSIFIER.md): instead of a 100-point grid that ends at
+knowledge/sep/SEP_PROBE.md): instead of a 100-point grid that ends at
 max(SE), every midpoint between consecutive distinct SE values is tried. No SE
 value can then equal γ*, so every row gets a 0/1 label, and the search is exact.
 

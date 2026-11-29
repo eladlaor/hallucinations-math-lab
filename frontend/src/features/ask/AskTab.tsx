@@ -90,7 +90,7 @@ export function AskTab({ status, statusError }: { status: Status | null; statusE
             id={questionId}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Who was the first woman to walk on Mars?"
+            placeholder="In Breaking Bad, what do Saul Goodman's TV commercials tell viewers to do?"
           />
         </div>
         <div className="flex flex-wrap items-center gap-3">

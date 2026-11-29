@@ -264,10 +264,8 @@ before Terraform removes the endpoints. No manual `gcloud` step is needed.
 
 ## Publishing a SEP probe to the Hub
 
-The release sequence for a trained SEP probe and its calibration dataset. No probe has been
-published yet. The owner made both release decisions on 2026-11-08: the Hub namespace is
-`eladlaor`, and the probe is released under Apache 2.0, the base model's license
-([`PUBLISHED_SEP_PROBE.md`](../plans/PUBLISHED_SEP_PROBE.md#risks-and-decisions)).
+The release sequence for a trained SEP probe and its calibration dataset. Probes are
+published under the `eladlaor` Hub namespace with Apache 2.0, the base model's license.
 
 Prerequisites: a GPU host that fits the backbone, `SLM_PROVIDER=hf_transformers` and
 `VLLM_MODEL_ID=<model>` in `.env`, `uv sync --all-extras`, and `hf auth login` with write
@@ -304,7 +302,7 @@ ENABLED_DETECTORS='["predictive_entropy","semantic_entropy_probe","semantic_entr
 uv run python -m eval.compute_auroc --in eval/results/sep_heldout.jsonl \
   --json-out eval/results/sep_heldout_auroc.json
 # 5. Create both Hub repos private first: the publisher creates a missing repo with the
-#    account's default visibility. They go public with the GitHub repo (TODO.md, B1).
+#    account's default visibility. They go public with the GitHub repo.
 hf repos create eladlaor/SEP-gemma-4-E2B-it --private
 hf repos create eladlaor/SEP-gemma-4-E2B-it-calibration --repo-type dataset --private
 # 6. Check everything and print both cards; then run again without --dry-run.

@@ -13,8 +13,8 @@ never features. Windows are ranked by inner-CV AUROC against binarized SE
 the cost of choosing (deviation D4). The recommended escalation threshold is
 Youden's J on the out-of-fold p(high SE) against model error (deviation D9).
 
-No I/O, no model, no logging. See knowledge/plans/SEP_CLASSIFIER.md, "How is the
-layer window chosen without peeking at the test rows?".
+No I/O, no model, no logging. See knowledge/sep/SEP_PROBE.md, "Which layer and
+token does SEP read, and are mid layers better?".
 """
 
 from __future__ import annotations

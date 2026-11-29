@@ -127,17 +127,28 @@ function clusteringTrace(
 const DIVERGENT_MEMBERS = [[0, 3, 9], [1, 7], [2], [4], [5], [6], [8]]
 
 /**
- * The divergent preset's clustering, hand-built. In the real run (captured in
- * capturedScoreTraces.ts) every failed comparison is contradiction; two are
- * edited here to exercise the replay's neutral and one-way branches, which
- * replay.test.ts checks are the only differences. All ten answers carry the
- * same logprob, so p(c) is |c| / N here too.
+ * The divergent preset's clustering, hand-built. It carries the real run's
+ * verdicts (captured in capturedScoreTraces.ts: every failed comparison is
+ * contradiction or neutral, the forward pass only), except two edited here to
+ * exercise the replay's neutral and one-way branches, which replay.test.ts
+ * checks are the only differences. All ten answers carry the same logprob, so
+ * p(c) is |c| / N here too.
  */
+const NEUTRAL: Verdicts = [NliLabel.NEUTRAL, null]
+
 export const DIVERGENT_TRACE: SemanticEntropyTrace = {
   clustering: clusteringTrace(DIVERGENT_MEMBERS, {
-    // Edited: "No woman has walked on Mars." vs "Sally Ride" neutral, so the reverse never runs.
-    '6-0': [NliLabel.NEUTRAL, null],
-    // Edited: "Eileen Collins" vs "Sally Ride" one way only, so no join.
+    // The real run's neutral verdicts.
+    '2-1': NEUTRAL,
+    '4-1': NEUTRAL,
+    '5-0': NEUTRAL,
+    '5-2': NEUTRAL,
+    '5-3': NEUTRAL,
+    '6-3': NEUTRAL,
+    '8-4': NEUTRAL,
+    // Edited: "No woman has walked on Mars." vs "Sally Ride" neutral (real: contradiction).
+    '6-0': NEUTRAL,
+    // Edited: "Eileen Collins" vs "Sally Ride" one way only, so no join (real: neutral).
     '8-0': [NliLabel.ENTAILMENT, NliLabel.NEUTRAL],
   }),
   estimator: SeEstimator.LIKELIHOOD_WEIGHTED,

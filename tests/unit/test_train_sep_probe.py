@@ -1,9 +1,8 @@
 """The SEP trainer: from a dataset directory to a probe directory, CPU only.
 
 Contract pinned here:
-  - The probe directory holds exactly the five files of SEP_CLASSIFIER.md's
-    "Artifact format": probe.safetensors, probe_config.json, train_ids.json,
-    training_log.jsonl (the dataset's, copied) and metrics.json.
+  - The probe directory holds exactly five files: probe.safetensors,
+    probe_config.json, train_ids.json, training_log.jsonl (the dataset's, copied) and metrics.json.
   - probe_config.json ties the probe to the dataset's backbone and prompt, and
     records its layers, position, γ*, classifier and active paper deviations.
   - The weights round-trip through safetensors alone, with identical scores.

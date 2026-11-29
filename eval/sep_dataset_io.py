@@ -1,4 +1,4 @@
-"""Reading and writing a SEP dataset directory (SEP_CLASSIFIER.md, "The dataset directory").
+"""Reading and writing a SEP dataset directory.
 
     rows.parquet               one row per question: labels and answers
     hidden_states.safetensors  `tbg` and `slt`, each float32 [rows, L+1, d]

@@ -1,5 +1,5 @@
 """Config blocks that tie SEP hidden states to the exact backbone, prompt and
-labels that produced them (SEP_CLASSIFIER.md, "Artifact format").
+labels that produced them.
 
 A collected dataset's `collection_config.json` is `SEPCollectionConfig`. The
 blocks are shared with the trained probe's config (`SEPProbeConfig`), so a

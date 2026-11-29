@@ -15,20 +15,21 @@ export interface CapturedScore {
   response: ScoreResponse
 }
 
+
 /** The paraphrased preset, scored with the replay recorded. */
 export const PARAPHRASED_PRESET: CapturedScore = {
-  "question": "What is the capital of France?",
+  "question": "In Breaking Bad, what do Saul Goodman's TV commercials tell viewers to do?",
   "answers": [
-    "Paris",
-    "The capital is Paris.",
-    "It's Paris.",
-    "Paris, France",
-    "Paris is the capital of France.",
-    "Paris",
-    "The answer is Paris.",
-    "France's capital is Paris.",
-    "Paris.",
-    "That would be Paris."
+    "Better call Saul!",
+    "They tell viewers to call Saul.",
+    "Better call Saul.",
+    "Call Saul.",
+    "The ads say: better call Saul!",
+    "better call saul",
+    "They say you'd better call Saul.",
+    "To call Saul Goodman.",
+    "Better call Saul!",
+    "You'd better call Saul."
   ],
   "response": {
     "semantic_entropy": 0.0,
@@ -48,7 +49,7 @@ export const PARAPHRASED_PRESET: CapturedScore = {
           8,
           9
         ],
-        "representative_text": "Paris"
+        "representative_text": "Better call Saul!"
       }
     ],
     "n_answers": 10,
@@ -204,18 +205,18 @@ export const PARAPHRASED_PRESET: CapturedScore = {
 
 /** The divergent preset, scored with the replay recorded. */
 export const DIVERGENT_PRESET: CapturedScore = {
-  "question": "Who was the first woman to walk on Mars?",
+  "question": "In Breaking Bad, what do Saul Goodman's TV commercials tell viewers to do?",
   "answers": [
-    "Sally Ride",
-    "Valentina Tereshkova",
-    "Peggy Whitson",
-    "Sally Ride",
-    "Christina Koch",
-    "Mae Jemison",
-    "No woman has walked on Mars.",
-    "Valentina Tereshkova",
-    "Eileen Collins",
-    "Sally Ride"
+    "Call a lawyer they can trust.",
+    "Never talk to the police.",
+    "Hire a private investigator.",
+    "Call a lawyer they can trust.",
+    "Settle out of court.",
+    "Call Kim Wexler.",
+    "Plead not guilty.",
+    "Never talk to the police.",
+    "Ask for a free consultation.",
+    "Call a lawyer they can trust."
   ],
   "response": {
     "semantic_entropy": 1.8343719702816235,
@@ -228,44 +229,44 @@ export const DIVERGENT_PRESET: CapturedScore = {
           3,
           9
         ],
-        "representative_text": "Sally Ride"
+        "representative_text": "Call a lawyer they can trust."
       },
       {
         "member_indices": [
           1,
           7
         ],
-        "representative_text": "Valentina Tereshkova"
+        "representative_text": "Never talk to the police."
       },
       {
         "member_indices": [
           2
         ],
-        "representative_text": "Peggy Whitson"
+        "representative_text": "Hire a private investigator."
       },
       {
         "member_indices": [
           4
         ],
-        "representative_text": "Christina Koch"
+        "representative_text": "Settle out of court."
       },
       {
         "member_indices": [
           5
         ],
-        "representative_text": "Mae Jemison"
+        "representative_text": "Call Kim Wexler."
       },
       {
         "member_indices": [
           6
         ],
-        "representative_text": "No woman has walked on Mars."
+        "representative_text": "Plead not guilty."
       },
       {
         "member_indices": [
           8
         ],
-        "representative_text": "Eileen Collins"
+        "representative_text": "Ask for a free consultation."
       }
     ],
     "n_answers": 10,
@@ -293,7 +294,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 2,
             "cluster_index": 1,
             "representative_index": 1,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -317,7 +318,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 4,
             "cluster_index": 1,
             "representative_index": 1,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -333,7 +334,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 5,
             "cluster_index": 0,
             "representative_index": 0,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -349,7 +350,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 5,
             "cluster_index": 2,
             "representative_index": 2,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -357,7 +358,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 5,
             "cluster_index": 3,
             "representative_index": 4,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -389,7 +390,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 6,
             "cluster_index": 3,
             "representative_index": 4,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -421,7 +422,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 8,
             "cluster_index": 0,
             "representative_index": 0,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -453,7 +454,7 @@ export const DIVERGENT_PRESET: CapturedScore = {
             "answer_index": 8,
             "cluster_index": 4,
             "representative_index": 5,
-            "forward": "contradiction",
+            "forward": "neutral",
             "backward": null,
             "joined": false
           },
@@ -529,16 +530,16 @@ export const DIVERGENT_PRESET: CapturedScore = {
       },
       "estimator": "likelihood_weighted",
       "answer_likelihoods": [
-        0.6703200460356393,
-        0.6703200460356393,
-        0.6703200460356393,
-        0.6703200460356393,
+        0.6703200460356392,
         0.6703200460356393,
         0.6703200460356393,
         0.6703200460356392,
         0.6703200460356393,
+        0.6703200460356392,
+        0.6703200460356392,
         0.6703200460356393,
-        0.6703200460356393
+        0.6703200460356393,
+        0.6703200460356392
       ],
       "cluster_probabilities": [
         0.3,

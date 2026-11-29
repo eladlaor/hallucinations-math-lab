@@ -1,6 +1,6 @@
 """SEP dataset directory: writing and loading.
 
-Contract pinned here (SEP_CLASSIFIER.md, "The dataset directory"):
+Contract pinned here:
   - A written dataset loads back identical: rows, every position's hidden
     states and the collection config.
   - The tensor file's header holds the ordered question ids; loading raises

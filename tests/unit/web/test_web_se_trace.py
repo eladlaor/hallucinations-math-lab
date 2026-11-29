@@ -36,7 +36,7 @@ ASK_RESPONSE_KEYS = set(DetectionResult.model_fields) - {"se_trace"}
 PARAPHRASED_SCORE_BODY = (
     b'{"semantic_entropy":0.0,"se_estimator":"likelihood_weighted",'
     b'"predictive_entropy":0.5999999999999999,'
-    b'"clusters":[{"member_indices":[0,1,2,3,4,5,6,7,8,9],"representative_text":"Paris"}],'
+    b'"clusters":[{"member_indices":[0,1,2,3,4,5,6,7,8,9],"representative_text":"Better call Saul!"}],'
     b'"n_answers":10,"se_threshold":1.0}'
 )
 NLI_FAILURE = "NLI model crashed"

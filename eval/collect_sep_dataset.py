@@ -4,8 +4,7 @@ For each calibration question:
   1. Sample N answers and cluster them once by bidirectional NLI. Both SE
      estimators come from that one clustering, so storing the
      likelihood-weighted value next to the discrete one costs no extra NLI
-     calls. The probe trains on discrete SE (SEP_CLASSIFIER.md, "Which SE goes
-     into the label?"); the likelihood-weighted value is kept because it is
+     calls. The probe trains on discrete SE; the likelihood-weighted value is kept because it is
      the SE detector's default score.
   2. Greedy-decode one answer and label it correct when a ground-truth alias
      appears in it (eval/benchmark_results.py's rule).

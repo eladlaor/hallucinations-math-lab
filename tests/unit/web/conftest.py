@@ -19,7 +19,8 @@ from hallucinations_math_lab import EntailmentScorer, NLILabel, Sample, SampleSe
 from hallucinations_math_lab.config import Settings
 from tests.unit.sep_probe_fixtures import ProbeBackboneProvider
 
-PARIS = "paris"
+# One keyword per preset/fake answer: texts sharing one mean the same thing.
+SAME_MEANING_KEYWORDS = ("paris", "call saul")
 TEST_PROJECT = "test-project"
 FAKE_MODEL_ID = "fake/model"
 FAKE_GREEDY = "Paris"
@@ -33,7 +34,8 @@ def _normalize(text: str) -> str:
 
 
 class KeywordNLI:
-    """Two texts mean the same thing when both mention Paris, or when they are
+    """Two texts mean the same thing when both mention the same keyword (Paris,
+    "call Saul"), or when they are
     equal after lowercasing and dropping punctuation. Enough to reproduce the
     real DeBERTa clusters on the three preset scenarios."""
 
@@ -44,7 +46,7 @@ class KeywordNLI:
     @staticmethod
     def _same_meaning(a: str, b: str) -> bool:
         na, nb = _normalize(a), _normalize(b)
-        return (PARIS in na and PARIS in nb) or na == nb
+        return any(k in na and k in nb for k in SAME_MEANING_KEYWORDS) or na == nb
 
     def bidirectional_entails(self, a: str, b: str) -> bool:
         self.calls += 1

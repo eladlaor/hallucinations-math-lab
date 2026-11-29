@@ -1,6 +1,6 @@
 """Publish a trained SEP probe and its calibration dataset to the Hugging Face Hub.
 
-Inputs, all written by earlier steps of the release (SEP_CLASSIFIER.md, item 15):
+Inputs, all written by earlier steps of the release:
   --probe-dir  the probe directory eval.train_sep_probe wrote;
   --dataset    the dataset directory eval.collect_sep_dataset wrote, which trained it;
   --heldout    eval.compute_auroc --json-out's report for an eval.run_benchmark run

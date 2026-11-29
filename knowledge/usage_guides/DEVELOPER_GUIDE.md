@@ -27,7 +27,7 @@ needed. The library lives in `src/hallucinations_math_lab/` and must never
 import `demo/`. New detectors implement the `Detector` protocol and are
 picked up by the benchmark, AUROC and comparison scripts automatically.
 Using the project (models, demo, benchmark) is documented in the
-[README](../../README.md).
+[User Guide](USER_GUIDE.md).
 
 ## Local setup
 
@@ -275,6 +275,5 @@ example, not the UI, to change them.
    terraform -chdir=terraform fmt -check -recursive   # if you touched terraform/
    terraform -chdir=terraform init -backend=false && terraform -chdir=terraform validate
    ```
-3. Update the docs the change touches and add a line under `[Unreleased]`
-   in `CHANGELOG.md` (Keep a Changelog format).
+3. Update the docs the change touches.
 4. Open a pull request; CI must be green.

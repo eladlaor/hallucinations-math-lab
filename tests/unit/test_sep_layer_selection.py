@@ -1,7 +1,6 @@
 """SEP layer sweep, nested-CV window selection and the out-of-fold threshold.
 
-Contract pinned here (SEP_CLASSIFIER.md, "How is the layer window chosen without
-peeking at the test rows?", D3, D4, D5, D9, D13):
+Contract pinned here (D3, D4, D5, D9, D13):
   - Layer k is the vector after k decoder layers; layer 0 (the embeddings) is never
     probed, so the sweep and every candidate window live in 1..L.
   - A window's features are its layers' vectors concatenated in increasing k.

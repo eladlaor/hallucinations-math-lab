@@ -60,7 +60,8 @@ export function ThresholdControl({
       </div>
       <p className="pt-2 text-xs text-muted-foreground">
         The tick under the track marks this SE ({formatScore(semanticEntropy)}). Answers whose SE
-        is above the threshold are handed to the stronger judge.
+        is above the threshold are escalated: by default to a judge model, though better retrieval
+        or a human review can be the right handler instead.
       </p>
       <div
         role="status"
@@ -75,8 +76,8 @@ export function ThresholdControl({
         {escalate ? (
           <>
             <span className="font-semibold text-warn">▲ Escalate</span> — SE{' '}
-            {formatScore(semanticEntropy)} is above {formatScore(threshold, 2)}; the judge would
-            answer instead.
+            {formatScore(semanticEntropy)} is above {formatScore(threshold, 2)}; don&apos;t use the
+            model&apos;s answer as is.
           </>
         ) : (
           <>

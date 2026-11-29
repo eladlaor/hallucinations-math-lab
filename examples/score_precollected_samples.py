@@ -42,42 +42,42 @@ def _sample(text: str, logprob: float) -> Sample:
 
 SCENARIOS: dict[str, tuple[str, list[Sample]]] = {
     "consistent": (
-        "What is the capital of France?",
-        [_sample("Paris", -0.05) for _ in range(10)],
+        "In Breaking Bad, what do Saul Goodman's TV commercials tell viewers to do?",
+        [_sample("Better call Saul!", -0.05) for _ in range(10)],
     ),
     "paraphrased": (
-        "What is the capital of France?",
+        "In Breaking Bad, what do Saul Goodman's TV commercials tell viewers to do?",
         [
             _sample(text, -0.6)
             for text in [
-                "Paris",
-                "The capital is Paris.",
-                "It's Paris.",
-                "Paris, France",
-                "Paris is the capital of France.",
-                "Paris",
-                "The answer is Paris.",
-                "France's capital is Paris.",
-                "Paris.",
-                "That would be Paris.",
+                "Better call Saul!",
+                "They tell viewers to call Saul.",
+                "Better call Saul.",
+                "Call Saul.",
+                "The ads say: better call Saul!",
+                "better call saul",
+                "They say you'd better call Saul.",
+                "To call Saul Goodman.",
+                "Better call Saul!",
+                "You'd better call Saul.",
             ]
         ],
     ),
     "divergent": (
-        "Who was the first woman to walk on Mars?",
+        "In Breaking Bad, what do Saul Goodman's TV commercials tell viewers to do?",
         [
             _sample(text, -0.4)
             for text in [
-                "Sally Ride",
-                "Valentina Tereshkova",
-                "Peggy Whitson",
-                "Sally Ride",
-                "Christina Koch",
-                "Mae Jemison",
-                "No woman has walked on Mars.",
-                "Valentina Tereshkova",
-                "Eileen Collins",
-                "Sally Ride",
+                "Call a lawyer they can trust.",
+                "Never talk to the police.",
+                "Hire a private investigator.",
+                "Call a lawyer they can trust.",
+                "Settle out of court.",
+                "Call Kim Wexler.",
+                "Plead not guilty.",
+                "Never talk to the police.",
+                "Ask for a free consultation.",
+                "Call a lawyer they can trust.",
             ]
         ],
     ),

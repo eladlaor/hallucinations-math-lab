@@ -107,8 +107,7 @@ domain-specific QA answers. In production this means:
   probability instead of the argmax label) is a common but non-default
   extension. Note that a softmax probability is *continuous*, not *calibrated*:
   DeBERTa's probabilities are typically overconfident until measured against
-  labeled pairs. Mitigation plan:
-  [`plans/SOFT_NLI_EQUIVALENCE.md`](plans/SOFT_NLI_EQUIVALENCE.md).
+  labeled pairs.
 
 ---
 

@@ -1,6 +1,6 @@
 """SEP training recipe: binarizing semantic entropy, then fitting the logistic probe.
 
-Contract pinned here (SEP_CLASSIFIER.md, "Where exactly is the high/low split?", D11):
+Contract pinned here (D11):
   - γ* minimizes the total within-group squared error of SE over every midpoint
     between consecutive distinct SE values; equal errors go to the lower γ.
   - No SE value ever equals γ*, so every row gets a 0/1 label.
@@ -11,7 +11,7 @@ Contract pinned here (SEP_CLASSIFIER.md, "Where exactly is the high/low split?",
   - Distinct rounded SE values that are adjacent floats (no midpoint between them)
     raise.
 
-Logistic fit (SEP_CLASSIFIER.md, "Which classifier, and why no feature scaling?"):
+Logistic fit:
   - The paper's bare LogisticRegression: L2, C=1, lbfgs, max_iter=100, no scaler.
   - Non-convergence raises and never returns a probe. The message names the next
     pre-registered fallback not yet taken (--max-iter 1000, then --standardize),

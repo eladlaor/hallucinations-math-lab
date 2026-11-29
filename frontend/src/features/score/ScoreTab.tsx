@@ -230,7 +230,7 @@ export function ScoreTab({
               setActivePreset(null)
               setQuestion(e.target.value)
             }}
-            placeholder="What is the capital of France?"
+            placeholder="In Breaking Bad, what do Saul Goodman's TV commercials tell viewers to do?"
           />
         </div>
 

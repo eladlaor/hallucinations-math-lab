@@ -2,7 +2,7 @@
 
 Holds each registry model's hardware figures and a pure `recommend` function:
 facts about the machine in, a tier and model out. Gathering the facts is
-`check_hardware.py`'s job. The README's hardware table is the prose version of
+`check_hardware.py`'s job. knowledge/setup/HARDWARE.md's table is the prose version of
 `HARDWARE_BY_MODEL`; keep the two in step.
 
 Memory ≈ 2 bytes per parameter (bf16, unquantized) plus room for generation.

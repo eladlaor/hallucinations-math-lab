@@ -69,7 +69,7 @@ both AUROCs of its p(high SE) score:
 
 **Status: not yet measured on real hardware.** The scripts are unit-tested
 on hand-built rows; no GPU benchmark run has been recorded. Run
-[the benchmark](../../README.md#how-do-i-evaluate-one-model) to produce the
+[the benchmark](../evaluation/BENCHMARKING.md#how-do-i-evaluate-one-model) to produce the
 numbers.
 
 ### Why can't the layer choice see the test fold?
@@ -88,7 +88,7 @@ descriptive only; nothing is chosen from it.
 
 AUROC scores the *ranking* across every possible threshold, so it measures
 the detector itself; the threshold is a separate, deployment-specific choice
-(see the [README](../../README.md#when-does-it-escalate-and-how-do-i-tune-it)).
+(see the [User Guide](USER_GUIDE.md#when-does-it-escalate-and-how-do-i-tune-it)).
 
 ### Why do the comparative criteria need a significance test as well as a bar?
 
@@ -320,7 +320,7 @@ A red `test` job that fails during install usually means `uv.lock` is stale
    and rerun the suite.
 3. `uv build` succeeds and the wheel contains only `hallucinations_math_lab/`
    plus `LICENSE`.
-4. Both playground scripts run and print the tables shown in the README:
+4. Both playground scripts run and print the tables shown in the User Guide:
    `examples/score_precollected_samples.py` and `examples/custom_detector.py`.
 5. With a model available: `python -m demo.cli detect "Who wrote 1984?"`
    returns SE near 0, and a 10-question `python -m eval.run_benchmark --limit 10 --no-judge`
@@ -334,12 +334,11 @@ A red `test` job that fails during install usually means `uv.lock` is stale
    7 clusters; moving the threshold slider sends no request; and
    `curl "http://127.0.0.1:8765/api/results/report?path=../../etc/passwd"` returns 400.
 7. Every command in the README and the usage guides still matches the code.
-8. Before publishing a SEP probe: the GPU-only assumptions in
-   [`SEP_CLASSIFIER.md`](../plans/SEP_CLASSIFIER.md#what-needs-a-real-gpu-run)
-   (hidden-state layer count, convergence at the paper's iteration limit,
-   class balance of the split, provider agreement) are checked on the real
-   run, and the README states the measured layer window and the
-   `final_layer_auroc` baseline.
+8. Before publishing a SEP probe: the GPU-only assumptions (hidden-state
+   layer count, convergence at the paper's iteration limit, class balance of
+   the split, provider agreement) are checked on the real run, and
+   [`SEP_PROBE.md`](../sep/SEP_PROBE.md) states the measured layer window and
+   the `final_layer_auroc` baseline.
 
 ## Bug triage and reporting
 

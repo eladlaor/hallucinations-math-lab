@@ -68,5 +68,9 @@ terraform/*.tfplan
 .claude/
 knowledge/lectures/
 knowledge/submissions/
-# Agent session notes: operational, not project documentation.
-knowledge/plans/SESSION_HANDOFF.md
+# Working plans and agent session notes: operational, not published docs.
+knowledge/plans/
+# The tool that renders the README GIF: kept locally, only the GIF is published.
+knowledge/images/clustering-animation/
+# The changelog is kept locally, not published.
+CHANGELOG.md

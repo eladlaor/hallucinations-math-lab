@@ -1,7 +1,6 @@
 """SEP dataset collection: per-question SE labels and the dataset directory.
 
-Contract pinned here (SEP_CLASSIFIER.md, "Which SE goes into the label?" and
-"Artifact format"):
+Contract pinned here:
   - The samples are clustered once; discrete and likelihood-weighted SE are both
     computed from that one clustering, so no extra NLI calls are made.
   - The row carries both values, the per-sample cluster ids and the cluster count.
@@ -135,7 +134,7 @@ def test_cluster_ids_reject_a_sample_in_two_clusters() -> None:
         cluster_ids_per_sample(clusters, sample_set)
 
 
-# --- Dataset collection (SEP_CLASSIFIER.md item 9) ---------------------------
+# --- Dataset collection ------------------------------------------------------
 
 E2B_ID = "google/gemma-4-E2B-it"
 _E2B = get_model_entry(E2B_ID)

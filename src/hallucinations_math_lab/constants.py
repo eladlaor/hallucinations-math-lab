@@ -259,7 +259,7 @@ class SEPOutputSemantics(StrEnum):
 class SEPPaperDeviation(StrEnum):
     """IDs of the deviations from Kossen et al. 2024.
 
-    See SEP_CLASSIFIER.md, "Deviations from the paper"; the README carries the table.
+    knowledge/sep/SEP_PROBE.md carries the table.
     """
 
     CHAT_TEMPLATE_PROMPT = "D1"

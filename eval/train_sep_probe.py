@@ -15,9 +15,8 @@ regression are fitted on all rows at the final window. Its recommended
 threshold is Youden's J on the nested CV's out-of-fold scores against model
 error (deviation D9).
 
-The output is a probe directory (SEP_CLASSIFIER.md, "Artifact format"), the
-same layout on disk and on the Hub: probe.safetensors, probe_config.json,
-train_ids.json, training_log.jsonl (the dataset's, copied) and metrics.json.
+The output is a probe directory, the same layout on disk and on the Hub:
+probe.safetensors, probe_config.json, train_ids.json, training_log.jsonl (the dataset's, copied) and metrics.json.
 
 Usage:
     uv run python -m eval.train_sep_probe --dataset DIR [--output-dir DIR]
@@ -252,7 +251,7 @@ def build_metrics(
     threshold: ThresholdRecommendation,
     num_hidden_layers: int,
 ) -> SEPProbeMetrics:
-    """metrics.json: the measured outputs, in SEP_CLASSIFIER.md's schema."""
+    """metrics.json: the measured outputs."""
     return SEPProbeMetrics(
         layer_sweep={
             position: {k: _sweep_metrics(entry) for k, entry in fit.sweep.items()}

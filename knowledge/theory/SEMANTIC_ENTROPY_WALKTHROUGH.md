@@ -736,7 +736,7 @@ within-group squared error:
 | 1.79 | 7 rows | 1 row | 1.30 |
 
 So γ\* = 1.04: the "scattered" and "every answer different" questions are high SE, and
-the other six low. Two details are the repo's own (listed as deviations in the README):
+the other six low. Two details are the repo's own (listed as deviations in [SEP_PROBE.md](../sep/SEP_PROBE.md#how-does-this-sep-differ-from-the-paper)):
 the paper searches a 100-point grid that ends exactly at the largest SE, where real
 data can sit on the threshold; midpoints never coincide with a data value, so every row
 gets a clean label. And γ is refitted inside every cross-validation fold from that fold's
