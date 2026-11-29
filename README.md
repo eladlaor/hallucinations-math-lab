@@ -1,5 +1,3 @@
-# hallucinations-math-lab
-
 <p align="center">
   <img src="knowledge/images/better_call_small.jpeg" alt="Better Call Small Trained Models! Calling LLM-as-a-judge is a pain?" width="360">
 </p>
@@ -10,18 +8,18 @@
 
 Ask a model the same question n times. If it knows the answer, the n answers
 agree in meaning. If it doesn't, it makes up a bunch of different ones. **Semantic
-Entropy** turns this concept into a continuous number, and this repo measures how well
-that number can catch hallucinations in small, self-hosted open-weight models.
+Entropy** turns this concept into a continuous measurement, and this repo evaluates how well
+that number can catch hallucinations in open-weight models (compared to other types of detectors).
 
-Then, a deeper challenge comes to mind: can a tiny trained classifier, probing the model's hidden
-state once, *before it starts generating a response*, predict the same (semantic-entropy based) effective signal?
+Past research (by Farquhar and Kossen) brings to mind an even more interesting challenge: can a tiny trained classifier, probing the model's hidden
+state once, *before it starts generating a response*, predict the same effective signal?
 
 > An on-stage presentation of the concept behind this repo was recorded at Reversim Summit 2026. A link to the
 > recording will be added here once it is published.
 
 ⭐ Star the repo to keep track of advancements and support this ongoing research ⭐
 
-**Contents:** [Key result](#key-result) · [Try it](#try-it) · [How it works](#how-it-works) · [Research](#research-this-builds-on) · [Published probe](#use-the-published-probe) · [Docs](#documentation) · [Limitations](#limitations) · [Roadmap](#roadmap)
+**Contents:** [Key result](#key-result) · [Try it](#try-it) · [How it works](#how-it-works) · [Research papers](#research-this-builds-on) · [Published probe](#use-the-published-probe) · [Docs](#documentation) · [Limitations](#limitations) · [Roadmap](#roadmap)
 
 ## Key result
 
