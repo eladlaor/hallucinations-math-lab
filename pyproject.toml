@@ -1,6 +1,6 @@
 [project]
 name = "hallucinations-math-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Response evaluators for LLM-native projects: Semantic Entropy, predictive entropy, Semantic Entropy Probes, plus optional LLM-as-a-judge escalation. Shippable as a library (import name: hallucinations_math_lab), with a reference vLLM-on-Vertex demo."
 readme = "README.md"
 authors = [

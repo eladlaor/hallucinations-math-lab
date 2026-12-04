@@ -198,6 +198,11 @@ Each probe lists the deviations active for it in
 
 ### What did the first real SEP run measure?
 
+> **Superseded by a larger run.** On 1000 held-out questions the probe scored
+> AUROC 0.748 (0.716–0.778) against SE's 0.780 and PE's 0.769; see
+> [Benchmarking](../evaluation/BENCHMARKING.md#what-did-the-1000-question-run-measure).
+> The 200-question numbers below are kept as the record of the first run.
+
 On `google/gemma-4-E2B-it`, one forward pass recovered most of SE's ability
 to rank hallucinations: SEP scored AUROC 0.780 against SE's 0.790. The
 misreading to avoid is "SEP matches SE": this is one model, one dataset and

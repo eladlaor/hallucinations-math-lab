@@ -43,7 +43,7 @@ class GeminiJudge:
             model_id: Gemini model id; defaults to `JUDGE_MODEL_ID` from settings.
             client: A pre-built `google.genai.Client`. When omitted, one is
                 created on first use for Vertex AI with `GCP_PROJECT_ID` /
-                `GCP_REGION` and Application Default Credentials.
+                `JUDGE_LOCATION` and Application Default Credentials.
         """
         settings = get_settings()
         self._model_id = model_id or settings.judge_model_id
@@ -60,7 +60,7 @@ class GeminiJudge:
             from google import genai
 
             self._client = genai.Client(
-                vertexai=True, project=settings.gcp_project_id, location=settings.gcp_region
+                vertexai=True, project=settings.gcp_project_id, location=settings.judge_location
             )
         except Exception as e:
             raise RuntimeError(
@@ -72,7 +72,7 @@ class GeminiJudge:
                 LOG_EXTRA_KEY: {
                     "model_id": self._model_id,
                     "project": settings.gcp_project_id,
-                    "region": settings.gcp_region,
+                    "location": settings.judge_location,
                 }
             },
         )

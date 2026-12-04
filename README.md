@@ -23,19 +23,26 @@ state once, *before it starts generating a response*, predict the same effective
 
 ## Key result
 
-On `google/gemma-4-E2B-it`, the one-pass Semantic Entropy Probe (SEP) recovers almost all of
-Semantic Entropy's ability to rank hallucinations, at the cost of a single
-forward pass:
+On `google/gemma-4-E2B-it`, over 1000 held-out TriviaQA questions, the model
+answered 604 wrong. At its default threshold, Semantic Entropy flagged 271
+answers as likely hallucinations: 247 of them were wrong (91% of flags
+correct), catching 41% of all the wrong answers while wrongly flagging 6% of
+the correct ones. A lower threshold catches more at the cost of more false
+flags. AUROC scores that whole trade-off, and on it the three detectors are
+close:
 
 | Detector | Cost per question | AUROC (95% CI) |
 |---|---|---|
-| Semantic Entropy (SE) | 11 generations + meaning clustering | 0.790 (0.733–0.847) |
-| **Semantic Entropy Probe (SEP)** | one forward pass over the prompt | **0.780** (0.707–0.847) |
-| Predictive Entropy (PE), baseline | free, from token probabilities | 0.750 (0.679–0.817) |
+| Semantic Entropy (SE) | 11 generations + meaning clustering | **0.780** (0.754–0.805) |
+| Predictive Entropy (PE), baseline | free, from token probabilities | 0.769 (0.740–0.798) |
+| Semantic Entropy Probe (SEP) | one forward pass over the prompt | 0.748 (0.716–0.778) |
 
-200 held-out TriviaQA questions, 133 answered wrong. The intervals overlap:
-this is evidence that the probe keeps most of SE's signal on one model. Full numbers and the layer study are in
-[SEP probe](knowledge/sep/SEP_PROBE.md#what-did-the-first-real-sep-run-measure).
+SE's margin over PE (+0.01) is within noise on these short factual answers.
+On 7 trick questions (false premises, unknowable facts), SE flagged them
+and PE and SEP did not; too few to call it more than a lead. Full numbers, the
+escalation curve and the targets met and missed are in
+[Benchmarking](knowledge/evaluation/BENCHMARKING.md#what-did-the-1000-question-run-measure);
+the probe's layer study is in [SEP probe](knowledge/sep/SEP_PROBE.md#what-did-the-first-real-sep-run-measure).
 
 ## Try it
 

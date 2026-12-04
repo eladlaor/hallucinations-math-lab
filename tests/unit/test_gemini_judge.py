@@ -73,3 +73,29 @@ def test_missing_project_id_fails_fast_without_injected_client(monkeypatch):
             GeminiJudge(model_id=MODEL_ID).answer(PROMPT)
     finally:
         get_settings.cache_clear()
+
+
+def test_default_client_uses_the_judge_location_not_gcp_region(monkeypatch):
+    """Gemini 3.5 is served only from Vertex's `global` location; `us-central1`
+    (GCP_REGION's default, where the GPU endpoint lives) returns 404 for it."""
+    from google import genai
+
+    from hallucinations_math_lab.config import get_settings
+
+    get_settings.cache_clear()
+    monkeypatch.setenv("GCP_PROJECT_ID", "test-project")
+    monkeypatch.setenv("GCP_REGION", "us-central1")
+    monkeypatch.delenv("JUDGE_LOCATION", raising=False)
+    built = MagicMock()
+    built.models.generate_content.return_value = SimpleNamespace(
+        parsed=JudgeVerdict(answer="a", reasoning="r"), text=""
+    )
+    client_cls = MagicMock(return_value=built)
+    monkeypatch.setattr(genai, "Client", client_cls)
+    try:
+        GeminiJudge(model_id=MODEL_ID).answer(PROMPT)
+    finally:
+        get_settings.cache_clear()
+
+    assert client_cls.call_args.kwargs["location"] == "global"
+    assert client_cls.call_args.kwargs["project"] == "test-project"

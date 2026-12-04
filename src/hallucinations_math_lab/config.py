@@ -83,6 +83,9 @@ class Settings(BaseSettings):
 
     # Judge models
     judge_model_id: str = Field(default="gemini-3.5-flash-lite")
+    # Vertex location the judge is called in. Gemini 3.5 is served only from
+    # `global`; GCP_REGION (where the GPU endpoint lives) returns 404 for it.
+    judge_location: str = Field(default="global")
     # Gemini 3.5 on Vertex ignores temperature, so the judge sends none; its
     # reasoning depth is set here instead. 3.5 Flash-Lite defaults to MINIMAL,
     # which Google warns can cut multi-step reasoning short.
